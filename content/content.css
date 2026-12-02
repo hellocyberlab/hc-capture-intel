@@ -1,0 +1,679 @@
+/* ==========================================================================
+   HC INTEL LAB — Modern Content Script UI (Light Theme)
+   ========================================================================== */
+
+#hclab-floating-bar,
+#hclab-expanded-card,
+#hclab-floating-bar *,
+#hclab-expanded-card * {
+    box-sizing: border-box !important;
+}
+
+:root {
+    /* Primary Color Tokens */
+    --hclab-primary-500: #2563eb;
+    --hclab-primary-600: #1d4ed8;
+    --hclab-primary-400: #3b82f6;
+    --hclab-primary-subtle: rgba(37, 99, 235, 0.1);
+
+    /* Surfaces & Neutrals (light) */
+    --hclab-bg-surface: #ffffff;
+    --hclab-bg-surface-elevated: #f8fafc;
+    --hclab-bg-input: #f8fafc;
+    --hclab-border: #e2e8f0;
+    --hclab-border-hover: #cbd5e1;
+
+    /* Status Colors */
+    --hclab-warning: #d97706;
+    --hclab-error: #dc2626;
+    --hclab-success: #059669;
+
+    /* Text Colors */
+    --hclab-text-primary: #0f172a;
+    --hclab-text-secondary: #475569;
+    --hclab-text-muted: #94a3b8;
+
+    /* System Typography Stack */
+    --hclab-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@keyframes hclab-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes hclab-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Floating Quick Bar
+   ========================================================================== */
+
+#hclab-floating-bar {
+    position: absolute;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px;
+    font-family: var(--hclab-font);
+    background: var(--hclab-bg-surface);
+    border: 1px solid var(--hclab-border);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: hclab-pop-in 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    gap: 6px;
+    padding: 0 12px;
+    color: var(--hclab-text-primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-bar-btn:hover {
+    color: var(--hclab-primary-500);
+    background: var(--hclab-primary-subtle);
+}
+
+.hclab-bar-btn:active {
+    transform: scale(0.98);
+}
+
+.hclab-bar-btn.icon-only {
+    width: 32px;
+    padding: 0;
+}
+
+.hclab-icon {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    color: var(--hclab-primary-500);
+}
+
+.hclab-divider {
+    width: 1px;
+    height: 18px;
+    margin: 0 2px;
+    background: var(--hclab-border);
+}
+
+/* ==========================================================================
+   Expanded Analyst Notebook Panel
+   ========================================================================== */
+
+#hclab-expanded-card {
+    position: absolute;
+    z-index: 2147483647;
+    width: min(480px, calc(100vw - 24px));
+    padding: 16px;
+    color: var(--hclab-text-primary);
+    font-family: var(--hclab-font);
+    background: var(--hclab-bg-surface);
+    border: 1px solid var(--hclab-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: hclab-pop-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.hclab-source-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--hclab-text-secondary);
+    font-size: 12px;
+}
+
+.hclab-globe-icon {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--hclab-primary-500);
+}
+
+.hclab-domain {
+    overflow: hidden;
+    color: var(--hclab-text-primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hclab-card-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    color: var(--hclab-text-muted);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.hclab-card-close:hover {
+    color: var(--hclab-text-primary);
+    background: #f1f5f9;
+}
+
+.hclab-doc-title {
+    margin-bottom: 10px;
+    overflow: hidden;
+    color: var(--hclab-text-secondary);
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hclab-quote-box {
+    max-height: 88px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    overflow: auto;
+    color: var(--hclab-text-primary);
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.5;
+    background: var(--hclab-bg-input);
+    border: 1px solid var(--hclab-border);
+    border-left: 3px solid var(--hclab-primary-500);
+    border-radius: 8px;
+}
+
+.hclab-truncation-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    color: var(--hclab-warning);
+    font-size: 11.5px;
+    line-height: 1.4;
+    background: rgba(217, 119, 6, 0.08);
+    border: 1px solid rgba(217, 119, 6, 0.2);
+    border-radius: 8px;
+}
+
+.hclab-truncation-note svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+}
+
+/* ==========================================================================
+   Inputs, Selects & Labels
+   ========================================================================== */
+
+.hclab-input-group {
+    margin-bottom: 12px;
+}
+
+.hclab-input-group textarea,
+.hclab-input-group input[type="text"],
+.hclab-select,
+#hclab-object-search,
+#hclab-tags-input {
+    width: 100%;
+    min-height: 38px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    color: var(--hclab-text-primary);
+    font-family: var(--hclab-font);
+    font-size: 12.5px;
+    line-height: 1.4;
+    background: var(--hclab-bg-input);
+    border: 1px solid var(--hclab-border);
+    border-radius: 10px;
+    outline: none;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+
+.hclab-input-group textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.hclab-input-group textarea:hover,
+.hclab-input-group input[type="text"]:hover,
+.hclab-select:hover,
+#hclab-object-search:hover,
+#hclab-tags-input:hover {
+    border-color: var(--hclab-border-hover);
+}
+
+.hclab-input-group textarea:focus,
+.hclab-input-group input[type="text"]:focus,
+.hclab-select:focus,
+#hclab-object-search:focus,
+#hclab-tags-input:focus {
+    border-color: var(--hclab-primary-500);
+    box-shadow: 0 0 0 3px var(--hclab-primary-subtle);
+}
+
+/* Enhanced Error Styling for Textarea */
+.hclab-input-group textarea.hclab-input-error {
+    border-color: var(--hclab-error);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.hclab-input-group textarea::placeholder,
+.hclab-input-group input::placeholder,
+#hclab-object-search::placeholder,
+#hclab-tags-input::placeholder {
+    color: var(--hclab-text-muted);
+}
+
+.hclab-field-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+/* Modernized Error Message UI */
+.hclab-field-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--hclab-error);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    animation: hclab-fade-in 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-field-error svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.hclab-char-counter {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--hclab-text-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.15s ease;
+}
+
+.hclab-char-counter-warning {
+    color: var(--hclab-warning);
+}
+
+.hclab-char-counter-error {
+    color: var(--hclab-error);
+    font-weight: 600;
+}
+
+.hclab-section-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0 6px;
+    color: var(--hclab-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Link Objects
+   ========================================================================== */
+
+.hclab-objects-container {
+    margin-bottom: 12px;
+}
+
+.hclab-category-header {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    margin-top: 8px;
+    color: var(--hclab-primary-600);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--hclab-primary-subtle);
+    border-radius: 4px;
+}
+
+.hclab-category-header:first-child {
+    margin-top: 0;
+}
+
+.hclab-objects-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px;
+    max-height: 180px;
+    padding-right: 2px;
+    margin-top: 6px;
+    overflow-y: auto;
+}
+
+.hclab-object-item {
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    min-height: 36px;
+    gap: 8px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    color: var(--hclab-text-primary);
+    font-size: 12.5px;
+    font-weight: 400;
+    cursor: pointer;
+    background: var(--hclab-bg-surface-elevated);
+    border: 1px solid var(--hclab-border);
+    border-radius: 8px;
+    transition: all 0.15s ease;
+}
+
+.hclab-object-item:hover {
+    background: var(--hclab-primary-subtle);
+    border-color: var(--hclab-border-hover);
+}
+
+.hclab-object-item.selected {
+    background: var(--hclab-primary-subtle);
+    border-color: var(--hclab-primary-500);
+}
+
+.hclab-object-item input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--hclab-primary-500);
+    border-radius: 4px;
+}
+
+.hclab-item-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--hclab-primary-500);
+    font-size: 14px;
+    line-height: 1;
+}
+
+.hclab-item-name {
+    flex: 1;
+    overflow: hidden;
+    color: var(--hclab-text-primary);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hclab-loading-text,
+.hclab-empty-text,
+.hclab-loading-error {
+    padding: 12px 8px;
+    color: var(--hclab-text-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.hclab-loading-error {
+    color: var(--hclab-error);
+}
+
+/* ==========================================================================
+   Chips & Tags
+   ========================================================================== */
+
+.hclab-tags-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hclab-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.hclab-chips-row:empty {
+    display: none;
+    margin-bottom: 0;
+}
+
+.hclab-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    gap: 4px;
+    padding: 0 8px;
+    color: var(--hclab-text-primary);
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--hclab-bg-surface-elevated);
+    border: 1px solid var(--hclab-border);
+    border-radius: 6px;
+}
+
+.hclab-chip-icon {
+    display: inline-flex;
+    color: var(--hclab-primary-500);
+    font-size: 11px;
+}
+
+.hclab-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    margin-left: 2px;
+    color: var(--hclab-text-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+}
+
+.hclab-chip-remove:hover {
+    color: var(--hclab-error);
+    background: rgba(220, 38, 38, 0.1);
+}
+
+/* ==========================================================================
+   Save Button & Status Output
+   ========================================================================== */
+
+.hclab-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    gap: 8px;
+    padding: 0 16px;
+    margin-top: 14px;
+    color: #ffffff;
+    font-family: var(--hclab-font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--hclab-primary-500);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hclab-save-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.hclab-save-btn:hover:not(:disabled) {
+    background: var(--hclab-primary-600);
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+.hclab-save-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.hclab-save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#hclab-card-status {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.hclab-status-success {
+    color: var(--hclab-success);
+}
+
+.hclab-status-error {
+    color: var(--hclab-error);
+}
+
+.hclab-label-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--hclab-primary-500);
+}
+
+.hclab-item-icon,
+.hclab-chip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hclab-item-icon svg,
+.hclab-chip-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Link suggestions */
+.hclab-link-suggestions:empty {
+    display: none;
+}
+
+.hclab-link-suggestions {
+    margin-bottom: 8px;
+}
+
+.hclab-link-suggestions-note {
+    margin-bottom: 4px;
+    color: var(--hclab-text-muted);
+    font-size: 11px;
+}
+
+.hclab-link-suggestion {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 3px 8px;
+    color: var(--hclab-text-secondary);
+    font-family: var(--hclab-font);
+    font-size: 12px;
+    background: transparent;
+    border: 1px dashed var(--hclab-border-hover);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hclab-link-suggestion:hover {
+    color: var(--hclab-primary-500);
+    background: var(--hclab-primary-subtle);
+    border-color: var(--hclab-primary-500);
+}
+
+.hclab-link-matched {
+    overflow-wrap: anywhere;
+    color: var(--hclab-text-muted);
+    font-size: 11px;
+    font-weight: 400;
+}

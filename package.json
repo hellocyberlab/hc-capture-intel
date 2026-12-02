@@ -1,0 +1,16 @@
+{
+  "name": "hc-capture-intel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser extension: capture web highlights into HC IntelLab, link threat actors and malware, and map them to MITRE ATT&CK.",
+  "homepage": "https://github.com/hellocyberlab/hc-capture-intel",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "release": "node scripts/release.mjs",
+    "release:check": "node scripts/release.mjs --check"
+  }
+}

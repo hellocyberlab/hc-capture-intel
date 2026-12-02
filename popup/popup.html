@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture Intel Popup</title>
+    <link href="popup.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 4v16M4 12h8M12 4v16M20 7h-4a3 3 0 00-3 3v4a3 3 0 003 3h4" />
+                </svg>
+            </div>
+            <div>
+                <h1>Capture Intel</h1>
+            </div>
+        </div>
+        <!-- Filled from manifest.json by popup.js, so the version is set in one place -->
+        <span id="version-tag" class="version-tag"></span>
+    </header>
+
+    <main>
+        <!-- Auth Section -->
+        <section id="auth-section">
+            <div class="field">
+                <label for="api-key-input">API Key</label>
+                <p class="hint">
+                    Enter your key to activate. Get one at
+                    <a href="https://app.hellocyberlab.io/api-keys" target="_blank" rel="noopener noreferrer">
+                        app.hellocyberlab.io
+                    </a>
+                </p>
+            </div>
+
+            <div class="input-wrap">
+                <input type="password" id="api-key-input" placeholder="e.g. hclab_..." autocomplete="off"
+                    spellcheck="false" />
+                <button type="button" id="toggle-visibility-btn" class="icon-btn"
+                    aria-label="Toggle password visibility" tabindex="-1">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                </button>
+            </div>
+
+            <button id="verify-key-btn" class="btn btn-primary" disabled>
+                <span class="btn-text">Verify Key</span>
+                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+
+            <div id="auth-status" class="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Active Section -->
+        <section id="active-section" class="hidden">
+            <div class="banner">
+                <div class="banner-status">
+                    <span class="dot" aria-hidden="true"></span>
+                    Authenticated
+                </div>
+                <span class="banner-tag">Active</span>
+            </div>
+
+            <div class="card">
+                Highlight text on any page to save notes, tags, or mappings via the inline analyst popover.
+            </div>
+
+            <div class="auto-capture-field">
+                <label class="toggle-row" for="auto-capture-toggle">
+                    <input type="checkbox" id="auto-capture-toggle" />
+                    <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                    <span class="toggle-label">Automatic capture on all sites</span>
+                </label>
+                <p class="hint">
+                    When off, right-click selected text and choose
+                    <strong>"Save to HC Intel Lab"</strong> to activate capture on that page.
+                </p>
+                <div id="auto-capture-status" class="status" aria-live="polite"></div>
+            </div>
+
+            <button id="reset-key-btn" class="btn btn-secondary">Log out</button>
+        </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+</body>
+
+</html>
