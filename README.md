@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/icon.png" width="88" alt="HC Capture Intel icon">
+<img src="assets/icons/icon-128.png" width="96" alt="HC Capture Intel icon">
 
 # HC Capture Intel
 
 **Highlight threat research anywhere on the web and save it to your intelligence notebook,
 already linked to threat actors, malware and MITRE ATT&CK® techniques.**
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ndnddnkfejkklbnfnjecheoaoebbmbfn?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/hc-capture-intel/ndnddnkfejkklbnfnjecheoaoebbmbfn)
-[![Users](https://img.shields.io/chrome-web-store/users/ndnddnkfejkklbnfnjecheoaoebbmbfn?label=users)](https://chromewebstore.google.com/detail/hc-capture-intel/ndnddnkfejkklbnfnjecheoaoebbmbfn)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fjkbipklajncddemcmccmcilifeifcda?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/hc-capture-intel/fjkbipklajncddemcmccmcilifeifcda)
+[![Users](https://img.shields.io/chrome-web-store/users/fjkbipklajncddemcmccmcilifeifcda?label=users)](https://chromewebstore.google.com/detail/hc-capture-intel/fjkbipklajncddemcmccmcilifeifcda)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-blue)](manifest.json)
 [![Check](https://github.com/hellocyberlab/hc-capture-intel/actions/workflows/check.yml/badge.svg)](https://github.com/hellocyberlab/hc-capture-intel/actions/workflows/check.yml)
@@ -41,7 +41,7 @@ reads and sends before you install it.
 
 | Browser | |
 |---|---|
-| Chrome, Edge, Brave, Opera, other Chromium browsers | [Chrome Web Store](https://chromewebstore.google.com/detail/hc-capture-intel/ndnddnkfejkklbnfnjecheoaoebbmbfn) |
+| Chrome, Edge, Brave, Opera, other Chromium browsers | [Chrome Web Store](https://chromewebstore.google.com/detail/hc-capture-intel/fjkbipklajncddemcmccmcilifeifcda) |
 | Self-hosted HC IntelLab (on-prem) | Use the extension shipped in your on-prem package; it lets you enter your own server address |
 | Any of the above, from source | [Load it unpacked](#build-from-source) |
 
