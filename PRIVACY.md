@@ -6,8 +6,8 @@ privacy policy of the HC IntelLab service itself is at <https://hellocyberlab.io
 ## In short
 
 - The extension sends data **only to the HC IntelLab API** (`https://api.hellocyberlab.io`,
-  or your own server for the on-prem edition), and **only after you open the save card on a
-  selection**.
+  or your own server for the on-prem edition), and **only when you verify your API key or
+  open the save card on a selection**.
 - No analytics, no telemetry, no advertising, no third-party scripts or requests.
 - It reads only the text you select. It doesn't read your browsing history, cookies or passwords.
 
@@ -44,6 +44,10 @@ in HC IntelLab under **API Keys**; that works even from another device.
 
 ## Verify it yourself
 
-All the network code is in [`background/background.js`](background/background.js): search for
-`fetch(`. You can also watch the requests in the service worker's DevTools
-(`chrome://extensions` → *Inspect views: service worker* → Network).
+Search the code for `fetch(`. All requests are made in two files:
+
+- [`background/background.js`](background/background.js): everything the save card sends.
+- [`popup/popup.js`](popup/popup.js): the API key check.
+
+You can also watch them in DevTools: for the save card, `chrome://extensions` → *Inspect views:
+service worker* → Network; for the key check, right-click the popup → *Inspect* → Network.

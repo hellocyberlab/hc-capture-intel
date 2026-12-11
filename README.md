@@ -70,11 +70,12 @@ Then:
 
 ### What is sent, and when
 
-Nothing leaves your browser until you open the save card on a selection. Then, only to
-the HC IntelLab API (`https://api.hellocyberlab.io`), authenticated with your API key:
+Nothing leaves your browser until you verify your API key or open the save card on a selection.
+Then, only to the HC IntelLab API (`https://api.hellocyberlab.io`), authenticated with your API key:
 
 | When | What |
 |---|---|
+| You verify your API key | the API key |
 | You open the save card | the first 500 characters of the selected text (for link suggestions), and a request for your collections |
 | You type in *Link objects* | your search text |
 | You click **Save highlight** | the selected text, page title, URL and domain, your comment, tags, linked objects and collection |
